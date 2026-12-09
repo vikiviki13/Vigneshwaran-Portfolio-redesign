@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Linkedin, Mail, Menu, X, MoveUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Linkedin, Menu, X, MoveUpRight } from 'lucide-react';
 
 const asset = (name: string) => `https://raw.githubusercontent.com/vikiviki13/Vigneshwaranportfolio/main/public/images/${name}`;
 const projects = [
