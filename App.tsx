@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Linkedin, Menu, X, MoveUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Linkedin, Menu, X, MoveUpRight, Sun, Moon } from 'lucide-react';
 
 const asset = (name: string) => `https://raw.githubusercontent.com/vikiviki13/Vigneshwaranportfolio/main/public/images/${name}`;
 const projects = [
@@ -19,12 +19,20 @@ const experiences = [
 function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="eyebrow">{children}</p>; }
 function App() {
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [theme, setTheme] = React.useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+  });
+  React.useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101412' : '#f5f5f2');
+    try { localStorage.setItem('portfolio-theme', theme); } catch { /* storage may be unavailable */ }
+  }, [theme]);
   const nav = [['Work','#work'],['Approach','#approach'],['Experience','#experience'],['About','#about']];
-  return <div className="site-shell">
+  return <div className="site-shell" data-theme={theme}>
     <header className="topbar">
       <a className="wordmark" href="#top" aria-label="Vigneshwaran home">V<span>.</span></a>
       <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label,href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
-      <a className="nav-cta" href="mailto:vigneshwaranvmece@gmail.com">Let’s talk <ArrowUpRight size={15}/></a>
+      <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>{theme === 'light' ? <Moon size={16}/> : <Sun size={16}/>}<span>{theme === 'light' ? 'Dark' : 'Light'}</span></button><a className="nav-cta" href="mailto:vigneshwaranvmece@gmail.com">Let’s talk <ArrowUpRight size={15}/></a></div>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
     <main id="top">
