@@ -1,65 +1,51 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowRight, Linkedin, Menu, X, MoveUpRight, Sun, Moon } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Linkedin, Menu, X, Sun, Moon } from 'lucide-react';
 
 const asset = (name: string) => `https://raw.githubusercontent.com/vikiviki13/Vigneshwaranportfolio/main/public/images/${name}`;
 const projects = [
-  { name: 'Accounts ERP', type: 'Enterprise SaaS · 2025', summary: 'Making complex financial operations feel clear, connected and controllable.', role: 'Product design · UX strategy', image: asset('image12.png'), tags: ['ERP', 'Accounting', 'B2B'] },
-  { name: 'DocLink', type: 'Healthcare · Mobile app', summary: 'A connected care experience for discovering doctors, booking visits and managing consultations.', role: 'Product design', image: asset('image3.png'), tags: ['Healthcare', 'Mobile', 'Research'] },
-  { name: 'Hospital Management', type: 'Healthcare · SaaS', summary: 'A modular workspace that helps hospital teams navigate operational data with confidence.', role: 'UI/UX design', image: asset('image13.png'), tags: ['SaaS', 'Dashboard', 'B2B'] },
-  { name: 'IRCTC Website Redesign', type: 'Independent case study · 2026', summary: 'A booking-first homepage concept that improves hierarchy, clarity and service discovery.', role: 'UX case study', image: asset('image14.png'), tags: ['Travel', 'Redesign', 'Web'] },
-  { name: 'Hourly', type: 'Product concept · 2026', summary: 'A lightweight time-tracking experience for people who want a clearer view of their workday.', role: 'Product design · Prototyping', image: asset('image15.png'), tags: ['Productivity', 'Web app', 'Concept'] },
+  { number:'01', name:'Accounts ERP', type:'Enterprise SaaS', summary:'Bringing clarity to complex financial operations, accounting workflows and business decisions.', image:asset('image12.png'), tags:['Product design','ERP','B2B'] },
+  { number:'02', name:'DocLink', type:'Healthcare · Mobile', summary:'A connected care experience for discovering doctors, booking appointments and managing consultations.', image:asset('image3.png'), tags:['Mobile app','Healthcare','UX'] },
+  { number:'03', name:'Hospital Management', type:'Healthcare · SaaS', summary:'A modular workspace that helps hospital teams manage operational information with confidence.', image:asset('image13.png'), tags:['SaaS','Dashboard','B2B'] },
+  { number:'04', name:'IRCTC Redesign', type:'Independent case study', summary:'A booking-first redesign concept focused on clearer hierarchy and easier service discovery.', image:asset('image14.png'), tags:['Web design','Travel','Case study'], href:'https://www.behance.net/gallery/253258441/IRCTC-Redesign' },
+  { number:'05', name:'Hourly', type:'Product concept', summary:'A lightweight time-tracking experience that makes the shape of a workday easier to understand.', image:asset('image15.png'), tags:['Productivity','Web app','Concept'], href:'https://hourly-tracker-v1.vercel.app/' },
 ];
-const skills = ['Product strategy', 'User research', 'Information architecture', 'Interaction design', 'Design systems', 'Prototyping', 'Usability testing', 'Figma', 'AI-assisted workflows'];
-const experiences = [
-  { role: 'Junior Product Designer', company: 'QuGates Technologies', date: 'Jul 2025 — Present', detail: 'Designing ERP, accounting and administration experiences. Translating business processes into clear workflows, scalable interfaces and practical design systems.' },
-  { role: 'UX Intern', company: 'QuGates Technologies', date: 'Apr 2025 — Jun 2025', detail: 'Supported product discovery through competitive analysis and UX exploration for a healthcare appointment platform.' },
-  { role: 'Production Associate', company: 'Foxconn Hon Hai', date: 'Oct 2023 — Nov 2024', detail: 'Built a foundation in structured operations, cross-functional collaboration and quality-focused processes.' },
+const skills=['Product strategy','UX research','Information architecture','Interaction design','Design systems','Prototyping','Usability testing'];
+const experience=[
+  {date:'2025 — Present',role:'Junior Product Designer',company:'QuGates Technologies',detail:'Designing ERP, accounting and administration experiences. Turning complex business processes into clear workflows and scalable interfaces.'},
+  {date:'2025',role:'UX Intern',company:'QuGates Technologies',detail:'Supported product discovery and UX exploration for a healthcare appointment platform.'},
+  {date:'2023 — 2024',role:'Production Associate',company:'Foxconn Hon Hai',detail:'Built a foundation in structured operations, cross-functional collaboration and quality-focused processes.'}
 ];
-function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="eyebrow">{children}</p>; }
-function App() {
-  const [menuOpen, setMenuOpen] = React.useState(false);
-  const [theme, setTheme] = React.useState<'light' | 'dark'>(() => {
-    try { return localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
-  });
-  React.useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101412' : '#f5f5f2');
-    try { localStorage.setItem('portfolio-theme', theme); } catch { /* storage may be unavailable */ }
-  }, [theme]);
-  const nav = [['Work','#work'],['Approach','#approach'],['Experience','#experience'],['About','#about']];
-  return <div className="site-shell" data-theme={theme}>
-    <header className="topbar">
-      <a className="wordmark" href="#top" aria-label="Vigneshwaran home">V<span>.</span></a>
-      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label,href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
-      <div className="topbar-actions"><button className="theme-toggle" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`} title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>{theme === 'light' ? <Moon size={16}/> : <Sun size={16}/>}<span>{theme === 'light' ? 'Dark' : 'Light'}</span></button><a className="nav-cta" href="mailto:vigneshwaranvmece@gmail.com">Let’s talk <ArrowUpRight size={15}/></a></div>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
-    </header>
-    <main id="top">
-      <section className="hero section-wrap">
-        <div className="hero-copy">
-          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.6}} className="availability"><span/> Product Designer · Chennai, India</motion.div>
-          <motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7,delay:.08}}>I design digital products that make <span>complexity feel simple.</span></motion.h1>
-          <motion.div className="hero-bottom" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.3}}>
-            <p>I'm Vigneshwaran — a product designer focused on SaaS, ERP and meaningful everyday experiences. I turn complicated workflows into products people can use with confidence.</p>
-            <a className="text-link" href="#work">Explore selected work <ArrowRight size={17}/></a>
-          </motion.div>
-        </div>
-        <div className="hero-aside"><div className="hero-orbit"><div className="orbit-core">Design<br/>with intent.</div><span className="orbit-dot dot-one"/><span className="orbit-dot dot-two"/><span className="orbit-dot dot-three"/></div><p>Thoughtful by default.<br/>Useful by design.</p></div>
-      </section>
-      <section id="work" className="section-wrap work-section">
-        <div className="section-heading"><div><Eyebrow>Selected work · 2025—26</Eyebrow><h2>Products built around<br/>real human needs.</h2></div><p>A selection of product experiences across enterprise software, healthcare and digital services.</p></div>
-        <div className="project-grid">{projects.map((p,i)=><motion.article className={i===0 ? 'project-card featured' : 'project-card'} key={p.name} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,delay:(i%2)*.08}}>
-          <a href={i===3 ? 'https://www.behance.net/gallery/253258441/IRCTC-Redesign' : i===4 ? 'https://hourly-tracker-v1.vercel.app/' : 'mailto:vigneshwaranvmece@gmail.com?subject='+encodeURIComponent('Tell me about '+p.name)} target={i===3||i===4 ? '_blank' : undefined} rel="noreferrer" className="project-image"><img src={p.image} alt={p.name} loading="lazy"/><span className="image-arrow"><ArrowUpRight/></span></a>
-          <div className="project-meta"><span>{p.type}</span><span>{p.role}</span></div><h3>{p.name}</h3><p>{p.summary}</p><div className="tag-row">{p.tags.map(t=><span key={t}>{t}</span>)}</div>
-        </motion.article>)}</div>
-      </section>
-      <section id="approach" className="approach-section"><div className="section-wrap approach-inner"><div><Eyebrow>How I think</Eyebrow><h2>Good design is<br/><span>clarity in action.</span></h2></div><div className="approach-copy"><p className="lead">I enjoy untangling complex systems and shaping them into calm, predictable experiences.</p><p>My process balances user needs with business realities. I ask questions, map the problem, test assumptions and refine the details until the experience feels natural — not just visually polished.</p><a className="text-link" href="mailto:vigneshwaranvmece@gmail.com">Start a conversation <ArrowUpRight size={17}/></a></div></div></section>
-      <section className="section-wrap expertise-section"><div className="section-heading"><div><Eyebrow>Capabilities</Eyebrow><h2>From first question<br/>to final detail.</h2></div><p>A practical toolkit for taking a product from ambiguity to a clear, buildable experience.</p></div><div className="skills-list">{skills.map((s,i)=><div key={s}><span>0{i+1}</span>{s}<ArrowUpRight size={16}/></div>)}</div></section>
-      <section id="experience" className="section-wrap experience-section"><div className="section-heading"><div><Eyebrow>Experience</Eyebrow><h2>Learning by<br/>making things work.</h2></div><p>Experience across product design and operational environments.</p></div><div className="timeline">{experiences.map(e=><article key={e.role}><div className="timeline-date">{e.date}</div><div><h3>{e.role}</h3><p className="company">{e.company}</p><p>{e.detail}</p></div></article>)}</div></section>
-      <section id="about" className="about-section"><div className="section-wrap about-inner"><Eyebrow>A little about me</Eyebrow><h2>Curious about people.<br/>Interested in systems.<br/><span>Always learning.</span></h2><div className="about-bottom"><p>Outside the pixels, I’m exploring AI-assisted product design, building my understanding of technology and finding better ways to make digital tools useful.</p><a className="text-link" href="https://www.linkedin.com/in/vigneshwaran-v-m-24386b372/" target="_blank" rel="noreferrer">More on LinkedIn <ArrowUpRight size={17}/></a></div></div></section>
-    </main>
-    <footer className="footer section-wrap" id="contact"><Eyebrow>Have a good problem to solve?</Eyebrow><h2>Let’s make it<br/><span>make sense.</span></h2><div className="footer-bottom"><a className="email-link" href="mailto:vigneshwaranvmece@gmail.com">vigneshwaranvmece@gmail.com <ArrowUpRight size={18}/></a><div className="social-links"><a href="https://www.linkedin.com/in/vigneshwaran-v-m-24386b372/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><a href="https://www.behance.net/vmvchannel" target="_blank" rel="noreferrer">Behance <MoveUpRight size={16}/></a></div><span>© {new Date().getFullYear()} Vigneshwaran</span></div></footer>
-  </div>;
+function App(){
+ const [theme,setTheme]=React.useState<'dark'|'light'>(()=>{try{return localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{return'dark'}});
+ const [menuOpen,setMenuOpen]=React.useState(false);
+ React.useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#111411':'#f4f4ef');try{localStorage.setItem('portfolio-theme',theme)}catch{}},[theme]);
+ const nav=[['Work','#work'],['About','#about'],['Experience','#experience']];
+ return <div className="portfolio" data-theme={theme}>
+  <header className="header wrap">
+   <a className="brand" href="#top" aria-label="Vigneshwaran home">v<span>.</span></a>
+   <nav className={menuOpen?'nav nav-open':'nav'}>{nav.map(([label,href])=><a key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</a>)}</nav>
+   <div className="header-actions"><button className="theme-button" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Toggle color theme">{theme==='dark'?<Sun size={16}/>:<Moon size={16}/>}</button><a className="contact-button" href="mailto:vigneshwaranvmece@gmail.com">Let’s talk <ArrowUpRight size={15}/></a><button className="menu-button" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button></div>
+  </header>
+  <main id="top">
+   <section className="hero wrap">
+    <div className="hero-kicker"><span className="status-dot"/> PRODUCT DESIGNER <i/> CHENNAI, INDIA</div>
+    <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.65}}>Making complex<br/><em>things feel simple.</em></motion.h1>
+    <div className="hero-foot"><p>I’m Vigneshwaran. I design thoughtful digital products, with a focus on SaaS, ERP and the workflows people rely on every day.</p><a href="#work" className="scroll-link">SCROLL TO EXPLORE <ArrowDown size={14}/></a></div>
+    <div className="hero-index"><span>INDEPENDENT THINKING</span><span>USEFUL BY DESIGN</span><span>DETAIL-DRIVEN</span></div>
+   </section>
+   <section id="work" className="work-section wrap">
+    <div className="section-top"><div><span className="eyebrow">01 / SELECTED WORK</span><h2>A few things<br/>I’ve worked on<span className="accent-dot">.</span></h2></div><p>Selected product experiences across enterprise software, healthcare and digital services.</p></div>
+    <div className="projects">{projects.map((p,i)=><motion.article className="project" key={p.number} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.5,delay:(i%2)*.08}}>
+      <a className="project-visual" href={p.href||'mailto:vigneshwaranvmece@gmail.com?subject='+encodeURIComponent('Project enquiry: '+p.name)} target={p.href?'_blank':undefined} rel="noreferrer"><img src={p.image} alt={p.name} loading="lazy"/><span className="project-open"><ArrowUpRight size={19}/></span></a>
+      <div className="project-info"><div className="project-label"><span>{p.number} — {p.type}</span><span>2025 / 26</span></div><h3>{p.name}</h3><p>{p.summary}</p><div className="tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div>
+     </motion.article>)}</div>
+   </section>
+   <section id="about" className="about-section"><div className="wrap about-grid"><div><span className="eyebrow">02 / A LITTLE ABOUT ME</span><h2>Curious by nature.<br/><em>Practical by design.</em></h2></div><div className="about-copy"><p className="about-lead">I like making sense of complicated systems — and turning that understanding into calm, useful experiences.</p><p>My approach brings together user needs, business realities and thoughtful craft. I enjoy asking the right questions, mapping workflows and refining the details that make a product feel effortless.</p><p>Currently exploring AI-assisted product design and better ways to make complex digital tools more human.</p><a className="inline-link" href="https://www.linkedin.com/in/vigneshwaran-v-m-24386b372/" target="_blank" rel="noreferrer">More about me on LinkedIn <ArrowUpRight size={15}/></a></div></div></section>
+   <section className="capabilities wrap"><div className="section-top compact"><div><span className="eyebrow">03 / WHAT I BRING</span><h2>Thoughtful from<br/>start to finish<span className="accent-dot">.</span></h2></div><p>From understanding the problem to shaping the smallest interaction.</p></div><div className="skill-grid">{skills.map((s,i)=><div key={s}><span>0{i+1}</span>{s}<ArrowUpRight size={14}/></div>)}</div></section>
+   <section id="experience" className="experience-section"><div className="wrap"><div className="section-top compact"><div><span className="eyebrow">04 / EXPERIENCE</span><h2>The path so far<span className="accent-dot">.</span></h2></div><p>Learning through products, people and real-world operations.</p></div><div className="experience-list">{experience.map((e,i)=><article key={e.role}><span className="experience-date">{e.date}</span><div><h3>{e.role}</h3><span className="experience-company">{e.company}</span><p>{e.detail}</p></div><span className="experience-number">0{i+1}</span></article>)}</div></div></section>
+  </main>
+  <footer className="footer wrap" id="contact"><span className="eyebrow">05 / GET IN TOUCH</span><h2>Have a good problem?<br/><em>Let’s work on it.</em></h2><div className="footer-bottom"><a className="email" href="mailto:vigneshwaranvmece@gmail.com">vigneshwaranvmece@gmail.com <ArrowUpRight size={18}/></a><div className="socials"><a href="https://www.linkedin.com/in/vigneshwaran-v-m-24386b372/" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn</a><a href="https://www.behance.net/vmvchannel" target="_blank" rel="noreferrer">Behance <ArrowUpRight size={15}/></a></div><span className="copyright">© {new Date().getFullYear()} Vigneshwaran</span></div></footer>
+ </div>
 }
 export default App;
